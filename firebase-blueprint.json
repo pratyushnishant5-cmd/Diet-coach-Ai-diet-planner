@@ -1,0 +1,96 @@
+{
+  "entities": {
+    "User": {
+      "title": "User Profile",
+      "description": "Stores user profile, health data, and subscription status.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "name": { "type": "string" },
+        "email": { "type": "string" },
+        "age": { "type": "integer" },
+        "gender": { "type": "string" },
+        "height": { "type": "number" },
+        "weight": { "type": "number" },
+        "goal": { "type": "string", "enum": ["lose weight", "gain muscle", "maintain health"] },
+        "dietPreference": { "type": "string", "enum": ["vegetarian", "non-vegetarian"] },
+        "budget": { "type": "number" },
+        "subscriptionStatus": { "type": "string", "enum": ["Free Plan", "Verification Pending", "Premium Active", "Subscription Expired"] },
+        "waterIntake": { "type": "number" },
+        "lastWaterUpdate": { "type": "string", "format": "date-time" },
+        "isAdmin": { "type": "boolean" }
+      },
+      "required": ["uid", "name", "email", "subscriptionStatus"]
+    },
+    "Payment": {
+      "title": "Subscription Payment",
+      "description": "Stores payment screenshot submissions for admin verification.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "userName": { "type": "string" },
+        "userEmail": { "type": "string" },
+        "screenshotUrl": { "type": "string" },
+        "timestamp": { "type": "string", "format": "date-time" },
+        "status": { "type": "string", "enum": ["pending", "approved", "rejected"] }
+      },
+      "required": ["uid", "userName", "userEmail", "screenshotUrl", "timestamp", "status"]
+    },
+    "Habit": {
+      "title": "Daily Habit",
+      "description": "Logs daily habit completion.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "date": { "type": "string" },
+        "habits": { "type": "object" },
+        "water": { "type": "number" }
+      },
+      "required": ["uid", "date"]
+    },
+    "WeightLog": {
+      "title": "Weight Progress",
+      "description": "Weekly weight logs for progress tracking.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "weight": { "type": "number" },
+        "timestamp": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "weight", "timestamp"]
+    },
+    "TransformationPhoto": {
+      "title": "Transformation Photo",
+      "description": "Photos for tracking body transformation.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "photoUrl": { "type": "string" },
+        "timestamp": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "photoUrl", "timestamp"]
+    }
+  },
+  "firestore": {
+    "/users/{uid}": {
+      "schema": "User",
+      "description": "User profile documents."
+    },
+    "/payments/{paymentId}": {
+      "schema": "Payment",
+      "description": "Payment verification requests."
+    },
+    "/habits/{habitId}": {
+      "schema": "Habit",
+      "description": "Daily habit logs."
+    },
+    "/weightLogs/{logId}": {
+      "schema": "WeightLog",
+      "description": "Weight tracking logs."
+    },
+    "/transformationPhotos/{photoId}": {
+      "schema": "TransformationPhoto",
+      "description": "Transformation gallery photos."
+    }
+  }
+}
